@@ -1,0 +1,91 @@
+{
+ "ollama": "0.33.2",
+ "twinny": "037d6fd150c496bfab6c5b4fe6970de32d290e61",
+ "sandbox": "node@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e",
+ "harness": "93bf33be753ae606968c3bebed1ca3325153b18bb8cae6399c16e5f672aea2b1",
+ "reps": 3,
+ "tasks": 102,
+ "models": {
+  "qwen2.5-coder:1.5b-base": {
+   "digest": "02e0f2817a890a6de385d534465c04c5d0980abddc83615c09e79cee2c094446",
+   "bytes": 986060385,
+   "quant": "Q4_K_M",
+   "params": "1.5B",
+   "template": "{{- if .Suffix }}<|fim_prefix|>{{ .Prompt }}<|fim_suffix|>{{ .Suffix }}<|fim_middle|>{{ else }}{{ .Prompt }}{{ end }}",
+   "parameters": "",
+   "fimFormat": "codeqwen",
+   "rawVariant": false
+  },
+  "qwen2.5-coder:7b-base": {
+   "digest": "bd8755145f1c58dcc43bbac9958832257a5c0c65c1bfeca859867ad71f6a9f60",
+   "bytes": 4683085825,
+   "quant": "Q4_K_M",
+   "params": "7.6B",
+   "template": "{{- if .Suffix }}<|fim_prefix|>{{ .Prompt }}<|fim_suffix|>{{ .Suffix }}<|fim_middle|>{{ else }}{{ .Prompt }}{{ end }}",
+   "parameters": "",
+   "fimFormat": "codeqwen",
+   "rawVariant": false
+  },
+  "deepseek-coder:6.7b-base": {
+   "digest": "585a5cb3b2191db1ce39c938be09657e8657c28a8a69d0fc118e03760ab91d24",
+   "bytes": 3827832910,
+   "quant": "Q4_0",
+   "params": "7B",
+   "template": "{{ .Prompt }}",
+   "parameters": "",
+   "fimFormat": "deepseek",
+   "rawVariant": false
+  },
+  "starcoder2:7b": {
+   "digest": "1550ab21b10d3b3a53bcb13e628f3de773d9dbabe814d2315e5c0d8b9f3ef7e6",
+   "bytes": 4042813088,
+   "quant": "Q4_0",
+   "params": "7B",
+   "template": "<file_sep>\n{{- if .Suffix }}<fim_prefix>\n{{ .Prompt }}<fim_suffix>{{ .Suffix }}<fim_middle>\n{{- else }}{{ .Prompt }}\n{{- end }}<|end_of_text|>",
+   "parameters": "stop                           \"<file_sep>\"\nstop                           \"<|end_of_text|>\"",
+   "fimFormat": "starcoder",
+   "rawVariant": false
+  },
+  "starcoder2:7b#raw": {
+   "digest": "1550ab21b10d3b3a53bcb13e628f3de773d9dbabe814d2315e5c0d8b9f3ef7e6",
+   "bytes": 4042813088,
+   "quant": "Q4_0",
+   "params": "7B",
+   "template": "<file_sep>\n{{- if .Suffix }}<fim_prefix>\n{{ .Prompt }}<fim_suffix>{{ .Suffix }}<fim_middle>\n{{- else }}{{ .Prompt }}\n{{- end }}<|end_of_text|>",
+   "parameters": "stop                           \"<file_sep>\"\nstop                           \"<|end_of_text|>\"",
+   "fimFormat": "starcoder",
+   "rawVariant": true
+  },
+  "granite-code:8b-base": {
+   "digest": "446b079c08d85b5b41868fbc0b6ed2a471c83bec74248af24d32894f26128505",
+   "bytes": 4590905550,
+   "quant": "Q4_0",
+   "params": "8.1B",
+   "template": "{{ .Prompt }}",
+   "parameters": "",
+   "fimFormat": "starcoder",
+   "rawVariant": false
+  },
+  "codellama:7b-code": {
+   "digest": "8df0a30bb1e64c5796626dd2b67b538645a3e94f53eba44be125466cd19a38af",
+   "bytes": 3825910537,
+   "quant": "Q4_0",
+   "params": "7B",
+   "template": "{{- if .Suffix }}<PRE> {{ .Prompt }} <SUF>{{ .Suffix }} <MID>\n{{- else }}{{ .Prompt }}\n{{- end }}",
+   "parameters": "rope_frequency_base            1e+06",
+   "fimFormat": "codellama",
+   "rawVariant": false
+  },
+  "qwen3-coder:30b": {
+   "digest": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+   "bytes": 18556700761,
+   "quant": "Q4_K_M",
+   "params": "30.5B",
+   "template": "{{ .Prompt }}",
+   "parameters": "top_p                          0.8\nrepeat_penalty                 1.05\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\nstop                           \"<|endoftext|>\"\ntemperature                    0.7\ntop_k                          20",
+   "fimFormat": "qwen3-coder",
+   "rawVariant": false
+  }
+ },
+ "startedAt": "2026-11-30T14:03:08.950Z"
+}

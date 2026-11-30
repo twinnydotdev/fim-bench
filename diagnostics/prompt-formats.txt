@@ -1,0 +1,65 @@
+
+## starcoder2:7b | pre-tokenizer: MISSING | type: gpt2 | add_bos: undefined | caps: [ 'completion', 'insert' ]
+py/stock_ledger/3 | wants "if quantity > self.available(sku):\n            raise OutOfStock(sku)\n        sel" 
+   twinny prompt starts "<fim_prefix>''' Language: Python (python) '''\n''' Path: src/stock_ledger.py '''\nclass OutO" ends " quantity\n        self.on_hand[sku] -= quantity\n<fim_middle>"
+   twinny                 300 tok -> "t_name, last_name, email, phone, address, city, state, zip, country) VALUES (?,?,?,?,?,?,?,?,?,?)\nINSERT INTO users (first_name, l"
+   twinny, raw            291 tok -> "if quantity > self.available(sku):\n            raise OutOfStock(\"not enough stock available\")\n        self.reserved[sku]  = self.r"
+   plain FIM, raw         267 tok -> "if quantity > self.available(sku):\n            raise OutOfStock(\"not enough stock to reserve\")\n        self.reserved[sku]  = self."
+   Ollama suffix field    277 tok -> "\n\nclass OutOfStock(Exception):\n    pass\n\n\nclass Ledger:\n    \"\"\"Stock levels, with reservations that hold stock until shipped or re"
+ts/basket/3 | wants "(sum, line) => sum + line.pence * line.quantity, 0" 
+   twinny prompt starts "<fim_prefix>/* Language: Typescript (typescript) */\n/* Path: src/basket.ts */\nexport inter" ends "\n  return goods >= 4000 ? goods : goods + 399\n}\n<fim_middle>"
+   twinny                 388 tok -> " (line, total) => total + line.pence * line.quantity, 0e.log(total(basket))\n/* Language: Typescript (typescript) */\n/* Path: src/m"
+   twinny, raw            379 tok -> "(sum, line) => sum + line.pence * line.quantity, 0t.equal(total([]), 0)\n  })\n})\n/* Language: Typescript (typescript) */\n/* Path: s"
+   plain FIM, raw         356 tok -> "(acc, line) => acc + line.pence * line.quantity, 0/src/index.ts\nimport { Item, addItem, subtotal, threeForTwo, total } from './bas"
+   Ollama suffix field    366 tok -> " (line, total) => total + line.pence * line.quantity, 0e.log(total(basket))\nimport { Item, addItem, subtotal, threeForTwo, total }"
+py/shift_rota/1 | wants "a.start < b.end and b.start < a.end" 
+   twinny prompt starts "<fim_prefix>''' Language: Python (python) '''\n''' Path: src/shift_rota.py '''\nfrom datacla" ends "s.append((covered_to, closing))\n    return gaps\n<fim_middle>"
+   twinny                 397 tok -> "\n\n\ndef clashes(shifts):\n     \"\"\"Pairs of overlapping shifts worked by the same person, in input order.\"\"\"\n    found = []\n    for i"
+   twinny, raw            388 tok -> "a.start <= b.end and b.start <= a.endn(self.data)\n        return self.data[index]\n\n    def __len__(self):\n        return len(self."
+   plain FIM, raw         363 tok -> "(a.start <= b.end and b.start <= a.end) or (a.start <= b.start and b.end <= a.end)t(self):\n        self.assertEqual(\n            ["
+   Ollama suffix field    373 tok -> "\n\n\ndef clashes(shifts):\n    \"\"\"Pairs of overlapping shifts worked by the same person, in input order.\"\"\"\n    found = []\n    for i,"
+
+## codegemma:7b-code | pre-tokenizer: MISSING | type: llama | add_bos: true | caps: [ 'completion', 'insert' ]
+py/stock_ledger/3 | wants "if quantity > self.available(sku):\n            raise OutOfStock(sku)\n        sel" 
+   twinny prompt starts "<|fim_prefix|>''' Language: Python (python) '''\n''' Path: src/stock_ledger.py '''\nclass Ou" ends "uantity\n        self.on_hand[sku] -= quantity\n<|fim_middle|>"
+   twinny                 308 tok -> "\n"
+   twinny, raw            308 tok -> "\n"
+   plain FIM, raw         287 tok -> "\n"
+   Ollama suffix field    287 tok -> "\n"
+ts/basket/3 | wants "(sum, line) => sum + line.pence * line.quantity, 0" 
+   twinny prompt starts "<|fim_prefix|>/* Language: Typescript (typescript) */\n/* Path: src/basket.ts */\nexport int" ends " return goods >= 4000 ? goods : goods + 399\n}\n<|fim_middle|>"
+   twinny                 364 tok -> "\n"
+   twinny, raw            364 tok -> "\n"
+   plain FIM, raw         344 tok -> "\n"
+   Ollama suffix field    344 tok -> "\n"
+py/shift_rota/1 | wants "a.start < b.end and b.start < a.end" 
+   twinny prompt starts "<|fim_prefix|>''' Language: Python (python) '''\n''' Path: src/shift_rota.py '''\nfrom datac" ends "append((covered_to, closing))\n    return gaps\n<|fim_middle|>"
+   twinny                 393 tok -> "\n"
+   twinny, raw            393 tok -> "\n"
+   plain FIM, raw         372 tok -> ""
+   Ollama suffix field    372 tok -> ""
+
+## deepseek-coder:6.7b-base | pre-tokenizer: MISSING | type: gpt2 | add_bos: true | caps: [ 'completion' ]
+py/stock_ledger/3 | wants "if quantity > self.available(sku):\n            raise OutOfStock(sku)\n        sel" 
+   twinny prompt starts "<｜fim▁begin｜>''' Language: Python (python) '''\n''' Path: src/stock_ledger.py '''\nclass Out" ends "= quantity\n        self.on_hand[sku] -= quantity\n<｜fim▁end｜>"
+   twinny                 350 tok -> "if quantity > self.available(sku):\n            raise OutOfStock(f\"{sku} has insufficient stock\")\n        self.reserved[sku]  -= qu"
+   twinny, raw            350 tok -> "if quantity > self.available(sku):\n            raise OutOfStock(f\"{sku} has insufficient stock\")\n        self.reserved[sku]  -= qu"
+   plain FIM, raw         321 tok -> "if quantity > self.available(sku):\n            raise OutOfStock(f\"{sku} has only {self.available(sku)} on hand\")\n        self.rese"
+   Ollama suffix field ERR /api/generate HTTP 400 {"error":"registry.ollama.ai/library/deepseek-coder:6.7b-base does not support insert"}
+ts/basket/3 | wants "(sum, line) => sum + line.pence * line.quantity, 0" 
+   twinny prompt starts "<｜fim▁begin｜>/* Language: Typescript (typescript) */\n/* Path: src/basket.ts */\nexport inte" ends ")\n  return goods >= 4000 ? goods : goods + 399\n}\n<｜fim▁end｜>"
+   twinny                 428 tok -> "(total, line) => total + line.pence * line.quantity, 0"
+   twinny, raw            428 tok -> "(total, line) => total + line.quantity * line.pence, 0"
+   plain FIM, raw         403 tok -> "(total, line) => total + line.quantity * line.pence, 0"
+   Ollama suffix field ERR /api/generate HTTP 400 {"error":"registry.ollama.ai/library/deepseek-coder:6.7b-base does not support insert"}
+py/shift_rota/1 | wants "a.start < b.end and b.start < a.end" 
+   twinny prompt starts "<｜fim▁begin｜>''' Language: Python (python) '''\n''' Path: src/shift_rota.py '''\nfrom datacl" ends "ps.append((covered_to, closing))\n    return gaps\n<｜fim▁end｜>"
+   twinny                 442 tok -> "a.start  in range(b.start, b.end) or b.start  in range(a.start, a.end)"
+   twinny, raw            442 tok -> "a.start < b.end and b.start < a.end"
+   plain FIM, raw         413 tok -> "a.start  != b.end  and b.start  != a.end  and a.start  < b.end  and b.start  < a.end"
+   Ollama suffix field ERR /api/generate HTTP 400 {"error":"registry.ollama.ai/library/deepseek-coder:6.7b-base does not support insert"}
+
+## codegemma:7b-code without twinny, temperature 0
+   "def add(a, b):\n    return" -> " a + embra\n embra = embra + embra\n embra = embra + embra embra embra embra embra embra embra embra embra embra"
+   "<|fim_prefix|>def add(a, b):\n    return <|fim_suffix|>\n\nprint(add(1, 2))\n<|fim_middle|>" -> "\n</code>\n\n[Answer 16]\n\n<h1> alhambra suspicous suspicous suspicous suspicous suspicous suspic"
+unloaded

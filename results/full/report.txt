@@ -1,0 +1,51 @@
+integrity OK: 2448 quality, 480 speed rows, 48 loads all 100% GPU, timeouts 0
+infrastructure grading errors: Counter()
+
+model                      MAIN 93 gaps          all 102 shown        all 102 before cleanup
+qwen3-coder:30b             90.0 [83.5-95.6]    84.6 [77.3-91.4]    88.2 [82.4-93.7]
+qwen2.5-coder:7b-base       73.8 [63.7-84.0]    70.3 [60.5-80.3]    73.2 [63.7-82.8]
+granite-code:8b-base        70.6 [58.4-81.8]    66.0 [55.1-75.9]    69.0 [58.0-78.9]
+qwen2.5-coder:1.5b-base     65.9 [55.9-76.0]    62.7 [54.0-71.6]    65.7 [56.2-75.4]
+deepseek-coder:6.7b-base    65.9 [56.3-75.7]    61.1 [52.3-70.0]    64.1 [55.2-73.0]
+codellama:7b-code           64.2 [54.2-74.2]    60.5 [51.6-69.6]    51.6 [40.1-63.0]
+starcoder2:7b#raw           11.5 [ 5.9-17.8]    10.5 [ 5.2-16.3]     8.5 [ 3.6-14.3]
+starcoder2:7b                9.7 [ 4.7-15.8]     9.2 [ 4.7-14.4]     8.8 [ 4.3-14.7]
+
+clearly different under the pre-set rule (ranges don't overlap):
+  qwen3-coder:30b            beats: ['granite-code:8b-base', 'qwen2.5-coder:1.5b-base', 'deepseek-coder:6.7b-base', 'codellama:7b-code', 'starcoder2:7b#raw', 'starcoder2:7b']
+  qwen2.5-coder:7b-base      beats: ['starcoder2:7b#raw', 'starcoder2:7b']
+  granite-code:8b-base       beats: ['starcoder2:7b#raw', 'starcoder2:7b']
+  qwen2.5-coder:1.5b-base    beats: ['starcoder2:7b#raw', 'starcoder2:7b']
+  deepseek-coder:6.7b-base   beats: ['starcoder2:7b#raw', 'starcoder2:7b']
+  codellama:7b-code          beats: ['starcoder2:7b#raw', 'starcoder2:7b']
+  starcoder2:7b#raw          beats: []
+  starcoder2:7b              beats: []
+
+extra check, not the rule: paired difference in points, 95% range (neighbours)
+  qwen3-coder:30b - qwen2.5-coder:7b-base: +16.1 [+7.2 to +25.4]
+  qwen2.5-coder:7b-base - granite-code:8b-base: +3.2 [-7.7 to +14.4]
+  granite-code:8b-base - qwen2.5-coder:1.5b-base: +4.7 [-6.0 to +15.2]
+  qwen2.5-coder:1.5b-base - deepseek-coder:6.7b-base: +0.0 [-10.3 to +10.2]
+  deepseek-coder:6.7b-base - codellama:7b-code: +1.8 [-6.5 to +10.3]
+  codellama:7b-code - starcoder2:7b#raw: +52.7 [+43.3 to +61.6]
+  starcoder2:7b#raw - starcoder2:7b: +1.8 [-4.6 to +7.8]
+
+breakdown, main 93 gaps (no ranges: smaller samples)
+  qwen3-coder:30b            py 90%  ts 90%  single 89%  multi 91% | no suggestion 0% | gaps whose result changed between rounds 3 | loops 0
+  qwen2.5-coder:7b-base      py 67%  ts 80%  single 72%  multi 75% | no suggestion 0% | gaps whose result changed between rounds 10 | loops 0
+  granite-code:8b-base       py 64%  ts 77%  single 73%  multi 69% | no suggestion 3% | gaps whose result changed between rounds 10 | loops 0
+  qwen2.5-coder:1.5b-base    py 59%  ts 72%  single 71%  multi 62% | no suggestion 1% | gaps whose result changed between rounds 6 | loops 0
+  deepseek-coder:6.7b-base   py 67%  ts 65%  single 62%  multi 68% | no suggestion 0% | gaps whose result changed between rounds 17 | loops 0
+  codellama:7b-code          py 64%  ts 65%  single 61%  multi 66% | no suggestion 3% | gaps whose result changed between rounds 8 | loops 0
+  starcoder2:7b#raw          py 9%  ts 13%  single 12%  multi 11% | no suggestion 1% | gaps whose result changed between rounds 7 | loops 33
+  starcoder2:7b              py 4%  ts 16%  single 10%  multi 10% | no suggestion 22% | gaps whose result changed between rounds 14 | loops 35
+
+speed: Ollama's own timings, 20 gaps x 3 rounds; waits are client-side and include the tunnel (twinny's debounce is not included)
+  qwen3-coder:30b             192 tok/s (n=60) | prompt 103 ms new,  5 ms repeat | first text 150 (p95 211) ms | suggestion done 246 (p95 385) ms | VRAM 21.7 GB @ 32768 | file 18.6 GB Q4_K_M | load 11690 ms | missing {}
+  qwen2.5-coder:7b-base       162 tok/s (n=45) | prompt  57 ms new,  7 ms repeat | first text 99 (p95 151) ms | suggestion done 183 (p95 332) ms | VRAM 6.6 GB @ 32768 | file 4.7 GB Q4_K_M | load 3369 ms | missing {}
+  granite-code:8b-base        153 tok/s (n=50) | prompt  74 ms new,  7 ms repeat | first text 138 (p95 212) ms | suggestion done 245 (p95 473) ms | VRAM 5.3 GB @ 4096 | file 4.6 GB Q4_0 | load 3306 ms | missing {}
+  qwen2.5-coder:1.5b-base     375 tok/s (n=45) | prompt  23 ms new,  3 ms repeat | first text 68 (p95 109) ms | suggestion done 113 (p95 187) ms | VRAM 2.1 GB @ 32768 | file 1.0 GB Q4_K_M | load 2031 ms | missing {}
+  deepseek-coder:6.7b-base    182 tok/s (n=51) | prompt  77 ms new,  6 ms repeat | first text 229 (p95 301) ms | suggestion done 337 (p95 503) ms | VRAM 12.6 GB @ 16384 | file 3.8 GB Q4_0 | load 2856 ms | missing {}
+  codellama:7b-code           180 tok/s (n=60) | prompt  72 ms new,  6 ms repeat | first text 217 (p95 285) ms | suggestion done 311 (p95 496) ms | VRAM 12.6 GB @ 16384 | file 3.8 GB Q4_0 | load 3345 ms | missing {}
+  starcoder2:7b#raw           162 tok/s (n=53) | prompt  81 ms new,  8 ms repeat | first text 112 (p95 180) ms | suggestion done 312 (p95 704) ms | VRAM 5.3 GB @ 16384 | file 4.0 GB Q4_0 | load 1939 ms | missing {'loop': 15}
+  starcoder2:7b               162 tok/s (n=47) | prompt  80 ms new,  7 ms repeat | first text 118 (p95 182) ms | suggestion done 267 (p95 617) ms | VRAM 5.3 GB @ 16384 | file 4.0 GB Q4_0 | load 3181 ms | missing {'loop': 23}

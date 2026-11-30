@@ -1,0 +1,10 @@
+{
+ "gpu": "NVIDIA GeForce RTX 3090 Ti",
+ "driver": "580.178.04",
+ "memoryMiB": 24564,
+ "powerLimitW": 450,
+ "source": "nvidia-smi on the desktop, pasted by the owner on 2026-11-30",
+ "os": "Linux",
+ "osNote": "Confirmed by the owner on 2026-11-30. Distribution and version not given.",
+ "network": "The test runner is on a separate server and reaches Ollama through an SSH reverse tunnel, so client-side times include that connection."
+}
